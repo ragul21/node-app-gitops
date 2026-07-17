@@ -17,6 +17,6 @@ spec:
       containers:
       - name: node-app-container
         # ⚠️ WE WILL REPLACE THE IMAGE URL BELOW WITH YOUR ACTUAL AWS ECR URL IN THE NEXT STEP
-        image: 188620291760.dkr.ecr.ap-south-2.amazonaws.com/simple-node-app:v3
+        image: 188620291760.dkr.ecr.ap-south-2.amazonaws.com/simple-node-app:v4
         ports:
         - containerPort: 3000
