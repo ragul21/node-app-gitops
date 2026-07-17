@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-app-deployment
+  labels:
+    app: node-app
+spec:
+  replicas: 2  # This tells AWS to run 2 copies of your app for backup!
+  selector:
+    matchLabels:
+      app: node-app
+  template:
+    metadata:
+      labels:
+        app: node-app
+    spec:
+      containers:
+      - name: node-app-container
+        # ⚠️ WE WILL REPLACE THE IMAGE URL BELOW WITH YOUR ACTUAL AWS ECR URL IN THE NEXT STEP
+        image: YOUR_AWS_ACCOUNT_ID.dkr.ecr.YOUR_AWS_REGION.amazonaws.com/simple-node-app:latest
+        ports:
+        - containerPort: 3000
